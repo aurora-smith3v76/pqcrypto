@@ -1,4 +1,6 @@
-//! Kyber 768
+//! kyber768
+//!
+//! These bindings use the clean version from [PQClean][pqc]
 //!
 //! # Examples
 //! ```
@@ -8,6 +10,10 @@
 //! let ss2 = decapsulate(ct, sk);
 //! assert!(ss1 == ss2);
 //! ```
+//!
+//! [pqc]: https://github.com/pqclean/pqclean/
+
+// This file is generated.
 
 use std::mem;
 
@@ -56,6 +62,8 @@ macro_rules! simple_struct {
     };
 }
 
+
+
 simple_struct!(PublicKey, ffi::PQCLEAN_KYBER768_CLEAN_CRYPTO_PUBLICKEYBYTES);
 simple_struct!(SecretKey, ffi::PQCLEAN_KYBER768_CLEAN_CRYPTO_SECRETKEYBYTES);
 simple_struct!(
@@ -84,7 +92,7 @@ pub const fn shared_secret_bytes() -> usize {
     ffi::PQCLEAN_KYBER768_CLEAN_CRYPTO_BYTES
 }
 
-/// Generate a Kyber768 keypair
+/// Generate a kyber768 keypair
 pub fn keypair() -> (PublicKey, SecretKey) {
     let mut pk = PublicKey::new();
     let mut sk = SecretKey::new();
@@ -97,7 +105,7 @@ pub fn keypair() -> (PublicKey, SecretKey) {
     (pk, sk)
 }
 
-/// Encapsulate to a Kyber768 public key
+/// Encapsulate to a kyber768 public key
 pub fn encapsulate(pk: PublicKey) -> (SharedSecret, Ciphertext) {
     let mut ss = SharedSecret::new();
     let mut ct = Ciphertext::new();
@@ -116,7 +124,7 @@ pub fn encapsulate(pk: PublicKey) -> (SharedSecret, Ciphertext) {
     (ss, ct)
 }
 
-/// Decapsulate the received ciphertext
+/// Decapsulate the received kyber768 ciphertext
 pub fn decapsulate(ct: Ciphertext, sk: SecretKey) -> SharedSecret {
     let mut ss = SharedSecret::new();
     assert_eq!(
