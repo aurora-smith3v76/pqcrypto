@@ -8,7 +8,7 @@
 //! use pqcrypto_{{ name }}::{{ scheme.name|nameize }}::*;
 //! let (pk, sk) = keypair();
 //! let (ss1, ct) = encapsulate(&pk);
-//! let ss2 = decapsulate(ct, sk);
+//! let ss2 = decapsulate(&ct, &sk);
 //! assert!(ss1 == ss2);
 {% else %}
 //! use pqcrypto_{{ name }}::{{ scheme.name|nameize }}::*;
