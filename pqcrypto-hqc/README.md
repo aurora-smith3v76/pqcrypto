@@ -15,24 +15,14 @@ sourced from [PQClean][pqclean]. The "default" implementation is used in the
 Rust-friendly interface, alternative implementations are exposed as ``ffi``
 methods only.
 
- * ``hqc-128-1-cca2``
-    * ``leaktime`` (default)
- * ``hqc-192-1-cca2``
-    * ``leaktime`` (default)
- * ``hqc-192-2-cca2``
-    * ``leaktime`` (default)
- * ``hqc-256-1-cca2``
-    * ``leaktime`` (default)
- * ``hqc-256-2-cca2``
-    * ``leaktime`` (default)
- * ``hqc-256-3-cca2``
-    * ``leaktime`` (default)
-
-# Notes
-This implementation is not constant-time!
-This means that it is not secure.
-
-This crate may remove the ``leaktime`` implementation at any point.
+ * ``hqc-rmrs-128``
+    * ``avx2`` (if supported)
+    * ``clean`` (default)
+ * ``hqc-rmrs-192``
+    * ``avx2`` (if supported)
+    * ``clean`` (default)
+ * ``hqc-rmrs-256``
+    * ``clean`` (default)
 
 
 ## License
